@@ -7,6 +7,17 @@ const readFile = () => {
   return readFileSync("../data/cities.bin");
 };
 
+const getCities = async (): Promise<Uint8Array> => {
+  const response = await fetch("http://localhost:8000/cities");
+
+  if (!response.ok) {
+    throw new Error(`HTTP Error: ${response.status}`)
+  }
+
+  const data = await response.arrayBuffer();
+  return new Uint8Array(data);
+}
+
 const deserialize = (data: Uint8Array): CityRegistry => {
   return fromBinary(CityRegistrySchema, data)
 }
@@ -28,9 +39,9 @@ const logRegistry = (registry: CityRegistry) => {
   }
 }
 
-function main() {
+async function main() {
   try {
-    const data = readFile();
+    const data = await getCities(); //can replace with readFile
     const registry = deserialize(data);
     logRegistry(registry);
   } catch (err) {

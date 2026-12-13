@@ -111,7 +111,8 @@ func ListCities(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Content-type", "application/x-protobuf")
+	w.Header().Set("Content-Type", "application/protobuf")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Write(cities)
 }
 
@@ -122,6 +123,7 @@ func raw(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	w.Header().Set("Content-Type", "application/json")
 	w.Write(cities)
 }
 
@@ -142,7 +144,7 @@ func main() {
 		http.HandleFunc("/", health)
 
 		log.Printf("starting server")
-		http.ListenAndServe(":8000", nil)
+		log.Fatal(http.ListenAndServe(":8000", nil))
 	case false:
 		switch *serializePtr {
 		case true:

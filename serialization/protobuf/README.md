@@ -9,7 +9,7 @@ Both languages use code generated from [the same schema](proto/cities.proto). Go
 ## Next steps
 
 - [ ] Complete bidirectional serialization by encoding in TypeScript and decoding in Go.
-- [ ] Compare JSON and Protobuf payload sizes for the same registry.
+- [x] Compare JSON and Protobuf payload sizes for the same registry.
 - [ ] Evolve the schema and test compatibility between versions.
 - [ ] Send Protobuf messages over HTTP.
 - [ ] Implement gRPC communication between Go and TypeScript.

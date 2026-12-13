@@ -1,0 +1,35 @@
+syntax = "proto3";
+package cities;
+
+import "google/protobuf/timestamp.proto";
+option go_package = "github.com/danielngira/mini-projects/serialization/protobuf/go/cities";
+
+message City {
+  string name = 1;
+  int32 id = 2;
+  CityType type = 3;
+  int32 population = 4;
+  string country = 5;
+  
+  message Neighborhood {
+    int32 id = 1;
+    string name = 2;
+    int32 zip_code = 3;
+    int32 population = 4;
+  }
+
+  repeated Neighborhood neighborhoods = 6;
+
+  google.protobuf.Timestamp last_updated = 7;
+}
+
+enum CityType {
+  CITY = 0;
+  TOWN = 1;
+  VILLAGE = 2;
+}
+
+message CityRegistry {
+  repeated City cities = 1;
+}
+

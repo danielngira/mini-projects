@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"log"
+	"net/http"
 	"os"
 
 	cities "github.com/danielngira/mini-projects/serialization/protobuf/go/cities"
@@ -12,7 +13,14 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
-func serialize() {
+type Encoding int
+
+const (
+	JSON Encoding = iota
+	Proto
+)
+
+func serialize(encoding Encoding) ([]byte, error) {
 	NairobiWest := cities.City_Neighborhood{
 		Id:         1,
 		Name:       "Nairobi West",
@@ -43,25 +51,33 @@ func serialize() {
 		Cities: []*cities.City{&Nairobi},
 	}
 
-	// Serialize the Registry
-	b, err := proto.Marshal(&NairobiRegistry)
-	if err != nil {
-		log.Fatal(err)
-	}
+	switch encoding {
+	case Proto:
+		// Serialize
+		b, err := proto.Marshal(&NairobiRegistry)
+		if err != nil {
+			return nil, fmt.Errorf("unable to seralize to proto: %v", err)
+		}
 
-	j, err := json.Marshal(NairobiRegistry)
-	if err != nil {
-		log.Fatal(err)
-	}
+		// Write Serialized data to a file
+		err = os.WriteFile("../data/cities.bin", b, 0644)
+		if err != nil {
+			return nil, fmt.Errorf("unable to write to file: %v", err)
+		}
 
-	// Write Serialized data to a file
-	err = os.WriteFile("../data/cities.bin", b, 0644)
-	if err != nil {
-		log.Fatal(err)
-	}
+		fmt.Printf("Serialized %d bytes using proto\n", len(b))
+		return b, nil
+	case JSON:
+		j, err := json.Marshal(NairobiRegistry)
+		if err != nil {
+			return nil, fmt.Errorf("unable to serialize to json: %v", err)
+		}
 
-	fmt.Printf("Serialized %d bytes using proto\n", len(b))
-	fmt.Printf("Serialized %d bytes using json\n", len(j))
+		fmt.Printf("Serialized %d bytes using json\n", len(j))
+		return j, nil
+	default:
+		return nil, fmt.Errorf("invalid encoding, select JSON or Protobuf")
+	}
 }
 
 func deserialize() {
@@ -88,18 +104,59 @@ func deserialize() {
 	}
 }
 
+func ListCities(w http.ResponseWriter, r *http.Request) {
+	cities, err := serialize(Proto)
+	if err != nil {
+		http.Error(w, "unable to serialize proto data", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-type", "application/x-protobuf")
+	w.Write(cities)
+}
+
+func raw(w http.ResponseWriter, r *http.Request) {
+	cities, err := serialize(JSON)
+	if err != nil {
+		http.Error(w, "unable to serialize json data", http.StatusInternalServerError)
+		return
+	}
+
+	w.Write(cities)
+}
+
+func health(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte(fmt.Sprintln("ok")))
+}
+
 func main() {
 	serializePtr := flag.Bool("serialize", false, "Serialize go protobuf structs into binary")
+	httpServerPtr := flag.Bool("server", false, "Start a http server")
 
 	flag.Parse()
-	switch *serializePtr {
+
+	switch *httpServerPtr {
 	case true:
-		log.Println("serializing data\n")
-		serialize()
+		http.HandleFunc("/cities", ListCities)
+		http.HandleFunc("/raw", raw)
+		http.HandleFunc("/", health)
+
+		log.Printf("starting server")
+		http.ListenAndServe(":8000", nil)
 	case false:
-		log.Println("deserializing data\n")
-		deserialize()
-	default:
-		log.Fatal("Flag serialize must be one of true or false")
+		switch *serializePtr {
+		case true:
+			log.Println("serializing data\n")
+			_, err := serialize(Proto)
+			if err != nil {
+				fmt.Errorf("unable to serialize data")
+				log.Fatal()
+			}
+		case false:
+			log.Println("deserializing data\n")
+			deserialize()
+		default:
+			log.Fatal("Flag serialize must be one of true or false")
+		}
 	}
 }

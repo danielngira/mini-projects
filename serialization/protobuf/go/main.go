@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json/v2"
 	"flag"
 	"fmt"
 	"log"
@@ -48,13 +49,19 @@ func serialize() {
 		log.Fatal(err)
 	}
 
+	j, err := json.Marshal(NairobiRegistry)
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	// Write Serialized data to a file
 	err = os.WriteFile("../data/cities.bin", b, 0644)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	fmt.Printf("Serialized %d bytes\n", len(b))
+	fmt.Printf("Serialized %d bytes using proto\n", len(b))
+	fmt.Printf("Serialized %d bytes using json\n", len(j))
 }
 
 func deserialize() {
@@ -69,8 +76,6 @@ func deserialize() {
 	if err != nil {
 		log.Fatal(err)
 	}
-
-	// fmt.Println(&registry)
 
 	for _, city := range registry.Cities {
 		fmt.Printf("name: %v\n", city.Name)
@@ -89,8 +94,10 @@ func main() {
 	flag.Parse()
 	switch *serializePtr {
 	case true:
+		log.Println("serializing data\n")
 		serialize()
 	case false:
+		log.Println("deserializing data\n")
 		deserialize()
 	default:
 		log.Fatal("Flag serialize must be one of true or false")

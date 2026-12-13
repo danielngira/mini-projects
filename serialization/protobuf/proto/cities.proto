@@ -14,7 +14,7 @@ message City {
   message Neighborhood {
     int32 id = 1;
     string name = 2;
-    int32 zip_code = 3;
+    string zip_code = 3;
     int32 population = 4;
   }
 

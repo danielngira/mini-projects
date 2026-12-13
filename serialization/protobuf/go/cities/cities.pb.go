@@ -211,7 +211,7 @@ type City_Neighborhood struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	ZipCode       int32                  `protobuf:"varint,3,opt,name=zip_code,json=zipCode,proto3" json:"zip_code,omitempty"`
+	ZipCode       string                 `protobuf:"bytes,3,opt,name=zip_code,json=zipCode,proto3" json:"zip_code,omitempty"`
 	Population    int32                  `protobuf:"varint,4,opt,name=population,proto3" json:"population,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -261,11 +261,11 @@ func (x *City_Neighborhood) GetName() string {
 	return ""
 }
 
-func (x *City_Neighborhood) GetZipCode() int32 {
+func (x *City_Neighborhood) GetZipCode() string {
 	if x != nil {
 		return x.ZipCode
 	}
-	return 0
+	return ""
 }
 
 func (x *City_Neighborhood) GetPopulation() int32 {
@@ -293,7 +293,7 @@ const file_cities_proto_rawDesc = "" +
 	"\fNeighborhood\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x19\n" +
-	"\bzip_code\x18\x03 \x01(\x05R\azipCode\x12\x1e\n" +
+	"\bzip_code\x18\x03 \x01(\tR\azipCode\x12\x1e\n" +
 	"\n" +
 	"population\x18\x04 \x01(\x05R\n" +
 	"population\"4\n" +

@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cities.proto.
  */
 export const file_cities: GenFile = /*@__PURE__*/
-  fileDesc("CgxjaXRpZXMucHJvdG8SBmNpdGllcyKZAgoEQ2l0eRIMCgRuYW1lGAEgASgJEgoKAmlkGAIgASgFEh4KBHR5cGUYAyABKA4yEC5jaXRpZXMuQ2l0eVR5cGUSEgoKcG9wdWxhdGlvbhgEIAEoBRIPCgdjb3VudHJ5GAUgASgJEjAKDW5laWdoYm9yaG9vZHMYBiADKAsyGS5jaXRpZXMuQ2l0eS5OZWlnaGJvcmhvb2QSMAoMbGFzdF91cGRhdGVkGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBpOCgxOZWlnaGJvcmhvb2QSCgoCaWQYASABKAUSDAoEbmFtZRgCIAEoCRIQCgh6aXBfY29kZRgDIAEoBRISCgpwb3B1bGF0aW9uGAQgASgFIiwKDENpdHlSZWdpc3RyeRIcCgZjaXRpZXMYASADKAsyDC5jaXRpZXMuQ2l0eSorCghDaXR5VHlwZRIICgRDSVRZEAASCAoEVE9XThABEgsKB1ZJTExBR0UQAkJHWkVnaXRodWIuY29tL2RhbmllbG5naXJhL21pbmktcHJvamVjdHMvc2VyaWFsaXphdGlvbi9wcm90b2J1Zi9nby9jaXRpZXNiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("CgxjaXRpZXMucHJvdG8SBmNpdGllcyKZAgoEQ2l0eRIMCgRuYW1lGAEgASgJEgoKAmlkGAIgASgFEh4KBHR5cGUYAyABKA4yEC5jaXRpZXMuQ2l0eVR5cGUSEgoKcG9wdWxhdGlvbhgEIAEoBRIPCgdjb3VudHJ5GAUgASgJEjAKDW5laWdoYm9yaG9vZHMYBiADKAsyGS5jaXRpZXMuQ2l0eS5OZWlnaGJvcmhvb2QSMAoMbGFzdF91cGRhdGVkGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBpOCgxOZWlnaGJvcmhvb2QSCgoCaWQYASABKAUSDAoEbmFtZRgCIAEoCRIQCgh6aXBfY29kZRgDIAEoCRISCgpwb3B1bGF0aW9uGAQgASgFIiwKDENpdHlSZWdpc3RyeRIcCgZjaXRpZXMYASADKAsyDC5jaXRpZXMuQ2l0eSorCghDaXR5VHlwZRIICgRDSVRZEAASCAoEVE9XThABEgsKB1ZJTExBR0UQAkJHWkVnaXRodWIuY29tL2RhbmllbG5naXJhL21pbmktcHJvamVjdHMvc2VyaWFsaXphdGlvbi9wcm90b2J1Zi9nby9jaXRpZXNiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message cities.City
@@ -76,9 +76,9 @@ export type City_Neighborhood = Message<"cities.City.Neighborhood"> & {
   name: string;
 
   /**
-   * @generated from field: int32 zip_code = 3;
+   * @generated from field: string zip_code = 3;
    */
-  zipCode: number;
+  zipCode: string;
 
   /**
    * @generated from field: int32 population = 4;

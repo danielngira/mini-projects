@@ -94,3 +94,4 @@ coverage.xml
 *.gcov
 
 # Put project-specific binaries and database files in local .gitignore files.
+data/

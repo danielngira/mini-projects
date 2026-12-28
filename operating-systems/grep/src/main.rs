@@ -1,5 +1,6 @@
 use std::env;
 use std::fs;
+use std::process;
 
 struct Config{
     query: String,
@@ -7,21 +8,25 @@ struct Config{
 }
 
 impl Config{
-    fn new(args: &[String]) -> Config{
+    fn build(args: &[String]) -> Result<Config, &'static str>{
         if args.len() < 3{
-            panic!("not enough arguments")
+            return Err("not enough arguments");
         }
 
-        Config{
+        Ok(Config{
             query: args[1].clone(),
             file_path: args[2].clone(),
-        }
+        })
     }
 }
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    let config = Config::new(&args);
+    let config = Config::build(&args)
+        .unwrap_or_else(|err|{
+            println!("problem parsing arguments: {}", err);
+            process::exit(1);
+        });
 
     println!("searching for {}", config.query);
     println!("in file {}", config.file_path);

@@ -20,6 +20,13 @@ impl Config{
     }
 }
 
+fn run(config: Config){
+    let contents = fs::read_to_string(config.file_path)
+        .expect("should have been able to read the file");
+
+    println!("with text:\n{contents}");
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     let config = Config::build(&args)
@@ -30,9 +37,5 @@ fn main() {
 
     println!("searching for {}", config.query);
     println!("in file {}", config.file_path);
-
-    let contents = fs::read_to_string(config.file_path)
-        .expect("should have been able to read the file");
-
-    println!("with text:\n{contents}");
+    run(config);
 }

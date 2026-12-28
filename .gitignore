@@ -95,3 +95,6 @@ coverage.xml
 
 # Put project-specific binaries and database files in local .gitignore files.
 data/
+
+# Rust
+target/

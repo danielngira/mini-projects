@@ -1,3 +1,5 @@
+use grep::search;
+
 use std::env;
 use std::fs;
 use std::process;
@@ -23,7 +25,10 @@ impl Config{
 
 fn run(config: Config) -> Result<(), Box<dyn Error>>{
     let contents = fs::read_to_string(config.file_path)?;
-    println!("with text:\n{contents}");
+
+    for line in search(&config.query, &contents){
+        println!("{}", line)
+    }
 
     Ok(())
 }
@@ -35,9 +40,6 @@ fn main() {
             println!("problem parsing arguments: {}", err);
             process::exit(1);
         });
-
-    println!("searching for {}", config.query);
-    println!("in file {}", config.file_path);
 
     if let Err(e) = run(config){
         println!("application error: {e}");

@@ -6,16 +6,18 @@ struct Config{
     file_path: String,
 }
 
-fn parse_config(args: &[String]) -> Config{
-    Config{
-        query: args[1].clone(),
-        file_path: args[2].clone(),
+impl Config{
+    fn new(args: &[String]) -> Config{
+        Config{
+            query: args[1].clone(),
+            file_path: args[2].clone(),
+        }
     }
 }
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    let config: Config = parse_config(&args);
+    let config = Config::new(&args);
 
     println!("searching for {}", config.query);
     println!("in file {}", config.file_path);
